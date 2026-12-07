@@ -1,0 +1,43 @@
+{
+  "default": {
+    "params": {
+      "n_estimators": 400,
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "cv_f1": null,
+    "tuning_minutes": 0.0
+  },
+  "paper": {
+    "params": {
+      "colsample_bytree": 0.7749080237694724,
+      "learning_rate": 0.09655000144869413,
+      "max_depth": 5,
+      "min_child_weight": 1,
+      "reg_alpha": 0.2984250789732435,
+      "reg_lambda": 5.01249477568232,
+      "subsample": 0.7199949831636006,
+      "n_estimators": 400
+    },
+    "cv_f1": 0.9091506404802401,
+    "tuning_minutes": 11.060577464103698
+  },
+  "optuna": {
+    "params": {
+      "max_depth": 9,
+      "learning_rate": 0.15587767698210472,
+      "min_child_weight": 1.4876572324673194,
+      "subsample": 0.775698921414761,
+      "colsample_bytree": 0.5399355864994773,
+      "gamma": 0.13794333724332142,
+      "reg_lambda": 0.20119362738194949,
+      "reg_alpha": 1.4001369329611986,
+      "max_bin": 256,
+      "n_estimators": 174
+    },
+    "cv_f1": 0.9299101932108276,
+    "tuning_minutes": 57.67082126140595
+  }
+}

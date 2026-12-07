@@ -1,0 +1,56 @@
+===== binary F1 =====
+               f1_before  f1_after  change
+model                                     
+xgboost           0.9429    0.9565  0.0135
+random_forest     0.9309    0.9473  0.0163
+mlp               0.9272    0.9397  0.0124
+decision_tree     0.9203    0.9391  0.0188
+logreg            0.8350    0.8893  0.0543
+linear_svm        0.8355    0.8878  0.0523
+naive_bayes       0.7921    0.8404  0.0484
+knn               0.5808    0.8181  0.2374
+
+===== multiclass F1 =====
+               f1_before  f1_after  change
+model                                     
+xgboost           0.9057    0.9230  0.0173
+random_forest     0.8861    0.9073  0.0211
+decision_tree     0.8739    0.8925  0.0186
+mlp               0.8700    0.8855  0.0155
+logreg            0.7169    0.7985  0.0816
+linear_svm        0.7022    0.7849  0.0826
+naive_bayes       0.5245    0.6888  0.1643
+knn               0.4939    0.6279  0.1340
+
+===== binary: const_offset (recall; for false_alarm_rate lower is better) =====
+               before   after  change
+xgboost        0.6490  0.7452  0.0962
+mlp            0.6056  0.6998  0.0943
+decision_tree  0.5868  0.6823  0.0955
+random_forest  0.5435  0.6657  0.1221
+knn            0.0552  0.5090  0.4539
+logreg         0.1421  0.4629  0.3209
+linear_svm     0.0366  0.3456  0.3091
+naive_bayes    0.0055  0.1265  0.1210
+
+===== binary: eventual_stop (recall; for false_alarm_rate lower is better) =====
+               before   after  change
+xgboost        0.8531  0.8743  0.0212
+random_forest  0.8438  0.8636  0.0198
+decision_tree  0.8607  0.8624  0.0017
+mlp            0.7948  0.8079  0.0131
+naive_bayes    0.6524  0.7248  0.0724
+linear_svm     0.6533  0.6995  0.0462
+logreg         0.5492  0.5950  0.0457
+knn            0.1003  0.4714  0.3711
+
+===== binary: false_alarm_rate (recall; for false_alarm_rate lower is better) =====
+               before   after  change
+linear_svm     0.0001  0.0000 -0.0001
+random_forest  0.0006  0.0003 -0.0002
+logreg         0.0027  0.0007 -0.0020
+xgboost        0.0009  0.0007 -0.0002
+mlp            0.0019  0.0022  0.0003
+knn            0.0158  0.0040 -0.0117
+decision_tree  0.0077  0.0044 -0.0033
+naive_bayes    0.0053  0.0047 -0.0007

@@ -1,0 +1,19 @@
+# Large data and trained models (rebuild with the scripts)
+data/
+models/
+VeReMi_Dataset.zip
+*.zip
+
+# Third-party papers and personal prep notes
+1-s2.0-S2214209623000165-main.pdf
+RESEARCH_PAPERR.pdf
+Evaluation_Guide.pdf
+RG86_EndSem.pptx
+
+# Python / OS / Office temp files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+Thumbs.db
+desktop.ini

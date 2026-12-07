@@ -1,0 +1,58 @@
+train sims=180  test sims=45
+
+===== BINARY  train=540,000  test=413,193 =====
+train class counts: {0: 431277, 1: 108723}
+test  class counts: {0: 342717, 1: 70476}
+  logreg         f1=0.8893 acc=0.9659 fit=9.0s predict=0.12s
+  naive_bayes    f1=0.8404 acc=0.9520 fit=0.4s predict=0.33s
+  linear_svm     f1=0.8878 acc=0.9656 fit=21.3s predict=0.08s
+  decision_tree  f1=0.9391 acc=0.9800 fit=29.8s predict=0.06s
+  knn            f1=0.8181 acc=0.9465 fit=0.1s predict=44.12s
+  random_forest  f1=0.9473 acc=0.9829 fit=138.2s predict=1.26s
+  xgboost        f1=0.9565 acc=0.9857 fit=14.4s predict=0.58s
+  mlp            f1=0.9397 acc=0.9804 fit=480.7s predict=0.39s
+
+Recall per attack type (fraction of fakes caught) + false alarm rate:
+attack         const_pos  const_offset  random_pos  random_offset  eventual_stop  false_alarm_rate
+logreg            0.9201        0.4629      0.9994         0.9357         0.5950            0.0007
+naive_bayes       0.8530        0.1265      0.9981         0.9281         0.7248            0.0047
+linear_svm        0.9224        0.3456      0.9993         0.9325         0.6995            0.0000
+decision_tree     0.9755        0.6823      0.9995         0.9484         0.8624            0.0044
+knn               0.8441        0.5090      0.9987         0.5312         0.4714            0.0040
+random_forest     0.9768        0.6657      0.9997         0.9458         0.8636            0.0003
+xgboost           0.9822        0.7452      0.9997         0.9502         0.8743            0.0007
+mlp               0.9673        0.6998      0.9997         0.9451         0.8079            0.0022
+
+binary results (sorted by F1):
+        model  accuracy  precision  recall     f1  predict_s  roc_auc  train_rows  fit_s
+      xgboost    0.9857     0.9961  0.9199 0.9565       0.58   0.9934      540000   14.4
+random_forest    0.9829     0.9982  0.9013 0.9473       1.26   0.9910      540000  138.2
+          mlp    0.9804     0.9880  0.8959 0.9397       0.39   0.9856      540000  480.7
+decision_tree    0.9800     0.9769  0.9042 0.9391       0.06   0.9792      540000   29.8
+       logreg    0.9659     0.9960  0.8032 0.8893       0.12   0.9438      540000    9.0
+   linear_svm    0.9656     0.9998  0.7984 0.8878       0.08      NaN      540000   21.3
+  naive_bayes    0.9520     0.9702  0.7413 0.8404       0.33   0.9391      540000    0.4
+          knn    0.9465     0.9729  0.7059 0.8181      44.12   0.9071      100000    0.1
+
+===== MULTICLASS  train=540,000  test=413,193 =====
+train class counts: {0: 431277, 1: 20209, 2: 22428, 4: 21076, 8: 22762, 16: 22248}
+test  class counts: {0: 342717, 1: 20066, 2: 12993, 4: 14954, 8: 11204, 16: 11259}
+  logreg         f1=0.7985 acc=0.9494 fit=50.0s predict=0.25s
+  naive_bayes    f1=0.6888 acc=0.8911 fit=0.5s predict=0.82s
+  linear_svm     f1=0.7849 acc=0.9475 fit=204.2s predict=0.09s
+  decision_tree  f1=0.8925 acc=0.9708 fit=21.3s predict=0.05s
+  knn            f1=0.6279 acc=0.9184 fit=0.0s predict=33.75s
+  random_forest  f1=0.9073 acc=0.9750 fit=116.6s predict=2.2s
+  xgboost        f1=0.9230 acc=0.9792 fit=74.3s predict=2.49s
+  mlp            f1=0.8855 acc=0.9699 fit=689.1s predict=0.34s
+
+multiclass results (sorted by F1):
+        model  accuracy  precision  recall     f1  predict_s  train_rows  fit_s
+      xgboost    0.9792     0.9545  0.8970 0.9230       2.49      540000   74.3
+random_forest    0.9750     0.9497  0.8758 0.9073       2.20      540000  116.6
+decision_tree    0.9708     0.9190  0.8712 0.8925       0.05      540000   21.3
+          mlp    0.9699     0.9206  0.8591 0.8855       0.34      540000  689.1
+       logreg    0.9494     0.8815  0.7470 0.7985       0.25      540000   50.0
+   linear_svm    0.9475     0.8823  0.7339 0.7849       0.09      540000  204.2
+  naive_bayes    0.8911     0.7158  0.7368 0.6888       0.82      540000    0.5
+          knn    0.9184     0.7435  0.5725 0.6279      33.75      100000    0.0

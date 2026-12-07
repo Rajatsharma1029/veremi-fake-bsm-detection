@@ -1,0 +1,112 @@
+===== logreg =====
+               precision    recall  f1-score   support
+
+       benign     0.9574    0.9997    0.9781    342717
+    const_pos     0.9333    0.7055    0.8035     20066
+ const_offset     0.7440    0.3590    0.4843     12993
+   random_pos     0.9965    0.9915    0.9940     14954
+random_offset     0.9976    0.9143    0.9541     11204
+eventual_stop     0.6600    0.5121    0.5767     11259
+
+     accuracy                         0.9494    413193
+    macro avg     0.8815    0.7470    0.7985    413193
+ weighted avg     0.9439    0.9494    0.9431    413193
+
+===== naive_bayes =====
+               precision    recall  f1-score   support
+
+       benign     0.9774    0.9234    0.9497    342717
+    const_pos     0.6663    0.9006    0.7659     20066
+ const_offset     0.2315    0.5905    0.3326     12993
+   random_pos     0.9994    0.9333    0.9652     14954
+random_offset     0.8439    0.9232    0.8818     11204
+eventual_stop     0.5764    0.1497    0.2377     11259
+
+     accuracy                         0.8911    413193
+    macro avg     0.7158    0.7368    0.6888    413193
+ weighted avg     0.9251    0.8911    0.9007    413193
+
+===== linear_svm =====
+               precision    recall  f1-score   support
+
+       benign     0.9532    0.9999    0.9760    342717
+    const_pos     0.9329    0.7310    0.8197     20066
+ const_offset     0.6966    0.2382    0.3550     12993
+   random_pos     0.9978    0.9912    0.9945     14954
+random_offset     0.9958    0.8984    0.9446     11204
+eventual_stop     0.7173    0.5448    0.6193     11259
+
+     accuracy                         0.9475    413193
+    macro avg     0.8823    0.7339    0.7849    413193
+ weighted avg     0.9405    0.9475    0.9390    413193
+
+===== decision_tree =====
+               precision    recall  f1-score   support
+
+       benign     0.9811    0.9956    0.9883    342717
+    const_pos     0.9562    0.8532    0.9018     20066
+ const_offset     0.8501    0.6589    0.7424     12993
+   random_pos     0.9952    0.9940    0.9946     14954
+random_offset     0.9656    0.9345    0.9498     11204
+eventual_stop     0.7661    0.7909    0.7783     11259
+
+     accuracy                         0.9708    413193
+    macro avg     0.9190    0.8712    0.8925    413193
+ weighted avg     0.9700    0.9708    0.9698    413193
+
+===== knn =====
+               precision    recall  f1-score   support
+
+       benign     0.9376    0.9986    0.9671    342717
+    const_pos     0.8565    0.6480    0.7378     20066
+ const_offset     0.4103    0.2803    0.3331     12993
+   random_pos     0.9962    0.9858    0.9910     14954
+random_offset     0.7275    0.2930    0.4178     11204
+eventual_stop     0.5327    0.2292    0.3205     11259
+
+     accuracy                         0.9184    413193
+    macro avg     0.7435    0.5725    0.6279    413193
+ weighted avg     0.9025    0.9184    0.9044    413193
+
+===== random_forest =====
+               precision    recall  f1-score   support
+
+       benign     0.9796    0.9998    0.9896    342717
+    const_pos     0.9797    0.8593    0.9156     20066
+ const_offset     0.9466    0.6470    0.7686     12993
+   random_pos     0.9977    0.9930    0.9954     14954
+random_offset     0.9818    0.9340    0.9573     11204
+eventual_stop     0.8128    0.8217    0.8172     11259
+
+     accuracy                         0.9750    413193
+    macro avg     0.9497    0.8758    0.9073    413193
+ weighted avg     0.9748    0.9750    0.9737    413193
+
+===== xgboost =====
+               precision    recall  f1-score   support
+
+       benign     0.9839    0.9995    0.9916    342717
+    const_pos     0.9764    0.8878    0.9300     20066
+ const_offset     0.9521    0.7362    0.8304     12993
+   random_pos     0.9970    0.9934    0.9952     14954
+random_offset     0.9823    0.9380    0.9596     11204
+eventual_stop     0.8352    0.8269    0.8310     11259
+
+     accuracy                         0.9792    413193
+    macro avg     0.9545    0.8970    0.9230    413193
+ weighted avg     0.9789    0.9792    0.9784    413193
+
+===== mlp =====
+               precision    recall  f1-score   support
+
+       benign     0.9799    0.9980    0.9889    342717
+    const_pos     0.9532    0.8131    0.8776     20066
+ const_offset     0.8977    0.6534    0.7563     12993
+   random_pos     0.9947    0.9936    0.9941     14954
+random_offset     0.9801    0.9322    0.9555     11204
+eventual_stop     0.7181    0.7645    0.7406     11259
+
+     accuracy                         0.9699    413193
+    macro avg     0.9206    0.8591    0.8855    413193
+ weighted avg     0.9694    0.9699    0.9687    413193
+

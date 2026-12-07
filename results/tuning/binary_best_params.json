@@ -1,0 +1,47 @@
+{
+  "default": {
+    "params": {
+      "n_estimators": 400,
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    },
+    "cv_f1": null,
+    "tuning_minutes": 0.0
+  },
+  "paper": {
+    "params": {
+      "colsample_bytree": 0.7749080237694724,
+      "learning_rate": 0.09655000144869413,
+      "max_depth": 5,
+      "min_child_weight": 1,
+      "reg_alpha": 0.2984250789732435,
+      "reg_lambda": 5.01249477568232,
+      "subsample": 0.7199949831636006,
+      "n_estimators": 400
+    },
+    "cv_f1": 0.9432435100132404,
+    "tuning_minutes": 2.0209499478340147
+  },
+  "optuna": {
+    "params": {
+      "max_depth": 12,
+      "learning_rate": 0.031747029406714665,
+      "min_child_weight": 1.1127868354138182,
+      "subsample": 0.883267358317201,
+      "colsample_bytree": 0.6007857576177297,
+      "gamma": 0.39656413090519366,
+      "reg_lambda": 0.20902589199663915,
+      "reg_alpha": 0.007055310149546111,
+      "max_bin": 128,
+      "scale_pos_weight": 2.5460137369340856,
+      "n_estimators": 1118
+    },
+    "cv_f1": 0.9707123564428356,
+    "tuning_minutes": 567.6,
+    "trials_completed": 44,
+    "best_trial": 33,
+    "note": "search stopped after 49 finished trials (44 complete, 5 pruned); best CV F1 plateaued at ~0.9707 from trial 18 on"
+  }
+}

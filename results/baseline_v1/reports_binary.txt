@@ -1,0 +1,80 @@
+===== logreg =====
+              precision    recall  f1-score   support
+
+     genuine     0.9465    0.9973    0.9713    342717
+        fake     0.9825    0.7260    0.8350     70476
+
+    accuracy                         0.9511    413193
+   macro avg     0.9645    0.8617    0.9031    413193
+weighted avg     0.9527    0.9511    0.9480    413193
+
+===== naive_bayes =====
+              precision    recall  f1-score   support
+
+     genuine     0.9366    0.9947    0.9648    342717
+        fake     0.9628    0.6728    0.7921     70476
+
+    accuracy                         0.9398    413193
+   macro avg     0.9497    0.8337    0.8784    413193
+weighted avg     0.9411    0.9398    0.9353    413193
+
+===== linear_svm =====
+              precision    recall  f1-score   support
+
+     genuine     0.9452    0.9999    0.9717    342717
+        fake     0.9992    0.7179    0.8355     70476
+
+    accuracy                         0.9518    413193
+   macro avg     0.9722    0.8589    0.9036    413193
+weighted avg     0.9544    0.9518    0.9485    413193
+
+===== decision_tree =====
+              precision    recall  f1-score   support
+
+     genuine     0.9766    0.9923    0.9844    342717
+        fake     0.9594    0.8843    0.9203     70476
+
+    accuracy                         0.9739    413193
+   macro avg     0.9680    0.9383    0.9523    413193
+weighted avg     0.9736    0.9739    0.9734    413193
+
+===== knn =====
+              precision    recall  f1-score   support
+
+     genuine     0.8953    0.9842    0.9377    342717
+        fake     0.8518    0.4406    0.5808     70476
+
+    accuracy                         0.8915    413193
+   macro avg     0.8736    0.7124    0.7592    413193
+weighted avg     0.8879    0.8915    0.8768    413193
+
+===== random_forest =====
+              precision    recall  f1-score   support
+
+     genuine     0.9746    0.9994    0.9868    342717
+        fake     0.9969    0.8732    0.9309     70476
+
+    accuracy                         0.9779    413193
+   macro avg     0.9857    0.9363    0.9589    413193
+weighted avg     0.9784    0.9779    0.9773    413193
+
+===== xgboost =====
+              precision    recall  f1-score   support
+
+     genuine     0.9791    0.9991    0.9890    342717
+        fake     0.9950    0.8961    0.9429     70476
+
+    accuracy                         0.9815    413193
+   macro avg     0.9870    0.9476    0.9659    413193
+weighted avg     0.9818    0.9815    0.9811    413193
+
+===== mlp =====
+              precision    recall  f1-score   support
+
+     genuine     0.9744    0.9981    0.9861    342717
+        fake     0.9893    0.8725    0.9272     70476
+
+    accuracy                         0.9766    413193
+   macro avg     0.9819    0.9353    0.9567    413193
+weighted avg     0.9769    0.9766    0.9761    413193
+

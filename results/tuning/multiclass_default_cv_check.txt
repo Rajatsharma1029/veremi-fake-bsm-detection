@@ -1,0 +1,6 @@
+Sanity check: default vs. best Optuna settings, scored with the SAME 5-fold GroupKFold
+cross-validation on the same 180k search rows (no early stopping, fixed number of trees).
+default (400 trees, depth 8, lr 0.1)   CV macro F1 = 0.9336 +- 0.0049
+optuna best (174 trees, depth 9, lr 0.156) CV macro F1 = 0.9304 +- 0.0056
+-> The 25-trial search did not find settings better than the default. Early stopping on
+   multi-class log loss stopped at ~160 trees, which is too few for the best macro F1.

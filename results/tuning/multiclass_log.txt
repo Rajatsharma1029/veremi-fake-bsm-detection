@@ -1,0 +1,64 @@
+
+================ MULTICLASS  train=540,000 (180 sims)  test=413,193 ================
+search uses 180,000 of 540,000 training rows (fraction 0.33 of every training simulation)
+
+--- (b) paper method: RandomizedSearchCV n_iter=10, n_estimators=120, 5-fold GroupKFold ---
+best CV F1 = 0.9092 (11.1 min)  params = {'colsample_bytree': 0.7749080237694724, 'learning_rate': 0.09655000144869413, 'max_depth': 5, 'min_child_weight': 1, 'reg_alpha': 0.2984250789732435, 'reg_lambda': 5.01249477568232, 'subsample': 0.7199949831636006}
+
+--- (c) Optuna TPE: 25 trials, 5-fold GroupKFold, early stopping (max 800 trees), depth 3-10, lr 0.03-0.3 ---
+  trial   0 complete F1=0.9200  best=0.9200  [5.6 min]
+  trial   1 complete F1=0.9222  best=0.9222  [7.2 min]
+  trial   2 complete F1=0.9084  best=0.9222  [9.0 min]
+  trial   3 complete F1=0.9127  best=0.9222  [10.6 min]
+  trial   4 complete F1=0.9189  best=0.9222  [12.7 min]
+  trial   5 complete F1=0.9180  best=0.9222  [17.3 min]
+  trial   6 complete F1=0.9121  best=0.9222  [20.7 min]
+  trial   7 complete F1=0.9078  best=0.9222  [24.9 min]
+  trial   8 complete F1=0.9159  best=0.9222  [28.4 min]
+  trial   9 pruned   F1=0.8992  best=0.9222  [29.6 min]
+  trial  10 pruned   F1=0.9125  best=0.9222  [30.5 min]
+  trial  11 complete F1=0.9283  best=0.9283  [31.1 min]
+  trial  12 complete F1=0.9248  best=0.9283  [31.9 min]
+  trial  13 complete F1=0.9239  best=0.9283  [33.0 min]
+  trial  14 complete F1=0.9299  best=0.9299  [33.8 min]
+  trial  15 complete F1=0.9196  best=0.9299  [36.0 min]
+  trial  16 complete F1=0.9289  best=0.9299  [37.2 min]
+  trial  17 complete F1=0.9219  best=0.9299  [38.4 min]
+  trial  18 complete F1=0.9286  best=0.9299  [40.1 min]
+  trial  19 complete F1=0.9286  best=0.9299  [41.1 min]
+  trial  20 complete F1=0.9255  best=0.9299  [42.8 min]
+  trial  21 pruned   F1=0.9237  best=0.9299  [44.1 min]
+  trial  22 pruned   F1=0.9219  best=0.9299  [45.7 min]
+  trial  23 complete F1=0.9252  best=0.9299  [54.6 min]
+  trial  24 complete F1=0.9240  best=0.9299  [57.7 min]
+best CV F1 = 0.9299 (57.7 min)  params = {'max_depth': 9, 'learning_rate': 0.15587767698210472, 'min_child_weight': 1.4876572324673194, 'subsample': 0.775698921414761, 'colsample_bytree': 0.5399355864994773, 'gamma': 0.13794333724332142, 'reg_lambda': 0.20119362738194949, 'reg_alpha': 1.4001369329611986, 'max_bin': 256, 'n_estimators': 174}
+
+--- final models: fit on all training data, evaluate ONCE on the test set ---
+  default  F1=0.9230  acc=0.9792  const_offset=0.7508  false_alarm=0.00052  fit=96.7s
+  paper    F1=0.9100  acc=0.9758  const_offset=0.6907  false_alarm=0.00036  fit=54.3s
+  optuna   F1=0.9193  acc=0.9782  const_offset=0.7344  false_alarm=0.00048  fit=30.1s
+
+multiclass comparison:
+                                  0       1       2
+model                       default   paper  optuna
+accuracy                     0.9792  0.9758  0.9782
+precision                    0.9545  0.9488  0.9527
+recall                        0.897  0.8795  0.8921
+f1                            0.923    0.91  0.9193
+roc_auc                      0.9945  0.9929  0.9944
+fit_s                          96.7    54.3    30.1
+predict_s                      2.43     1.4    1.11
+n_trees                         400     400     174
+false_alarm_rate             0.0005  0.0004  0.0005
+caught_const_pos             0.9826  0.9756   0.981
+caught_const_offset          0.7508  0.6907  0.7344
+caught_random_pos            0.9997  0.9995  0.9996
+caught_random_offset         0.9487  0.9447  0.9476
+caught_eventual_stop         0.8714  0.8612  0.8677
+correct_type_const_pos       0.8878  0.8686  0.8813
+correct_type_const_offset    0.7362  0.6767  0.7195
+correct_type_random_pos      0.9934  0.9932   0.993
+correct_type_random_offset    0.938  0.9326  0.9362
+correct_type_eventual_stop   0.8269  0.8061  0.8233
+cv_f1                           NaN  0.9092  0.9299
+tuning_minutes                  0.0    11.1    57.7

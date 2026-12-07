@@ -1,0 +1,34 @@
+
+================ BINARY  train=540,000 (180 sims)  test=413,193 ================
+
+--- (b) paper method: RandomizedSearchCV n_iter=10, n_estimators=120, 5-fold GroupKFold ---
+best CV F1 = 0.9432 (2.0 min)  params = {'colsample_bytree': 0.7749080237694724, 'learning_rate': 0.09655000144869413, 'max_depth': 5, 'min_child_weight': 1, 'reg_alpha': 0.2984250789732435, 'reg_lambda': 5.01249477568232, 'subsample': 0.7199949831636006}
+
+--- (c) Optuna TPE: 46 trials, 5-fold GroupKFold, early stopping (max 1500 trees) ---
+resuming study: 49 trials already finished, 0 to go
+best CV F1 = 0.9707 (0.0 min)  params = {'max_depth': 12, 'learning_rate': 0.031747029406714665, 'min_child_weight': 1.1127868354138182, 'subsample': 0.883267358317201, 'colsample_bytree': 0.6007857576177297, 'gamma': 0.39656413090519366, 'reg_lambda': 0.20902589199663915, 'reg_alpha': 0.007055310149546111, 'max_bin': 128, 'scale_pos_weight': 2.5460137369340856, 'n_estimators': 1118}
+
+--- final models: fit on all training data, evaluate ONCE on the test set ---
+  default  F1=0.9565  acc=0.9857  const_offset=0.7452  false_alarm=0.00074  fit=12.8s
+  paper    F1=0.9492  acc=0.9835  const_offset=0.6885  false_alarm=0.00057  fit=9.5s
+  optuna   F1=0.9598  acc=0.9867  const_offset=0.7814  false_alarm=0.00160  fit=40.8s
+
+binary comparison:
+                            0       1       2
+model                 default   paper  optuna
+accuracy               0.9857  0.9835  0.9867
+precision              0.9961   0.997  0.9917
+recall                 0.9199  0.9057  0.9298
+f1                     0.9565  0.9492  0.9598
+roc_auc                0.9934  0.9911  0.9937
+fit_s                    12.8     9.5    40.8
+predict_s                0.57    0.26    2.81
+n_trees                   400     400    1118
+false_alarm_rate       0.0007  0.0006  0.0016
+caught_const_pos       0.9822  0.9768  0.9859
+caught_const_offset    0.7452  0.6885  0.7814
+caught_random_pos      0.9997  0.9997  0.9997
+caught_random_offset   0.9502  0.9467  0.9532
+caught_eventual_stop   0.8743  0.8641  0.8849
+cv_f1                     NaN  0.9432  0.9707
+tuning_minutes            0.0     2.0     0.0
